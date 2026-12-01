@@ -12,7 +12,7 @@ defmodule Day01 do
     |> Enum.frequencies()
     |> Enum.sort_by(fn {_val, count} -> count end, sort_direction)
     |> Enum.take(3)
-    |> Enum.reduce(1, fn {val, _count}, acc -> val * acc end)
+    |> Enum.product_by(fn {val, _count} -> val end)
   end
 end
 
